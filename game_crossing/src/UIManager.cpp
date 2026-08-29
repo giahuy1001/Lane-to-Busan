@@ -2807,9 +2807,24 @@ void UIManager::renderPlay()
 		win_.draw(pBox);
 	}
 
+	sf::Color sidebarColor = sf::Color(211, 211, 211); 
+
+	if (currentTheme_ == "spring") {
+		sidebarColor = sf::Color(255, 228, 235);
+	}
+	else if (currentTheme_ == "summer") {
+		sidebarColor = sf::Color(255, 223, 186); 
+	}
+	else if (currentTheme_ == "autumn") {
+		sidebarColor = sf::Color(244, 164, 96);  
+	}
+	else if (currentTheme_ == "winter") {
+		sidebarColor = sf::Color(176, 224, 230); 
+	}
+
 	sf::RectangleShape sidebarBackground({ Grid::SIDEBAR_WIDTH, Grid::MAP_HEIGHT });
 	sidebarBackground.setPosition({ Grid::MAP_WIDTH, 0.f });
-	sidebarBackground.setFillColor(sf::Color(211, 211, 211));
+	sidebarBackground.setFillColor(sidebarColor);
 	win_.draw(sidebarBackground);
 
 	if (scoreTableAssetLoaded_ && scoreTableTex_.getSize().x != 0 && scoreTableTex_.getSize().y != 0) {
