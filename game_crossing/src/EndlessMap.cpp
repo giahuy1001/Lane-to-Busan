@@ -27,7 +27,6 @@ std::array<LaneType, LANES_PER_BLOCK> generateLaneLayout(std::uint32_t seed,
 
     for (int row = 0; row < LANES_PER_BLOCK; ++row)
     {
-        // The starting row is the lower row (index 8) of the first block.
         const bool forceSafe = (isStartingBlock && row == LANES_PER_BLOCK - 1) ||
             dangerStreak >= 3 || chance(rng) < 42;
         if (forceSafe) {
@@ -47,8 +46,6 @@ bool loadMapFromFile(const std::string& filename, std::array<LaneType, LANES_PER
     std::ifstream file(filename);
     if (!file.is_open()) return false;
 
-    // A malformed/short level file must never inherit lane or manhole data
-    // from a previous block.
     outLanes.fill(LaneType::Safe);
     outManholes.fill(-1);
     outShields.fill(-1);
@@ -65,9 +62,9 @@ bool loadMapFromFile(const std::string& filename, std::array<LaneType, LANES_PER
             size_t colonPos = line.find(':');
             if (colonPos != std::string::npos) {
                 std::string valStr = line.substr(colonPos + 1);
-                valStr.erase(0, valStr.find_first_not_of(" \t")); // Xóa dấu cách thừa
+                valStr.erase(0, valStr.find_first_not_of(" \t")); 
                 if (!valStr.empty()) {
-                    if (valStr[0] == 'K') { // LÀ KHIÊN
+                    if (valStr[0] == 'K') { 
                         try {
                             int gridColumn = std::stoi(valStr.substr(1)) - 1;
                             if (gridColumn >= 0 && gridColumn < Grid::COLUMNS)
@@ -75,7 +72,7 @@ bool loadMapFromFile(const std::string& filename, std::array<LaneType, LANES_PER
                         }
                         catch (...) {}
                     }
-                    else { // LÀ CỐNG
+                    else { 
                         try {
                             int gridColumn = std::stoi(valStr) - 1;
                             if (gridColumn >= 0 && gridColumn < Grid::COLUMNS)
@@ -154,8 +151,6 @@ void EndlessMap::setAvailableMapLevels(std::vector<int> levels)
 
 void EndlessMap::update(float cameraY)
 {
-    // The camera moves up (towards negative Y). Once a lower block is fully
-    // below the viewport, discard it and extend the course above the camera.
     while (!m_blocks.empty() &&
         cameraY + BLOCK_HEIGHT <= m_blocks.back().startY) {
         removeLowestBlock();
@@ -175,34 +170,25 @@ void EndlessMap::spawnBlockAbove()
     block.lanes.fill(LaneType::Safe);
     block.manholeCols.fill(-1);
 
-    // --- ĐOẠN CODE CHỌN MAP NGẪU NHIÊN MỚI ---
-    // Khai báo danh sách 15 map dưới dạng chuỗi ký tự (bao gồm cả các map x.1)
     static const std::vector<std::string> availableMaps = {
         "1", "2", "3", "4", "5",
         "6", "6.1", "7", "7.1", "8",
         "8.1", "9", "9.1", "10", "10.1"
     };
 
-    // Khởi tạo bộ sinh số ngẫu nhiên
     std::random_device rd;
     std::mt19937 localRng(rd());
 
-    // Chọn ngẫu nhiên 1 index từ 0 đến 14 (tương ứng với 15 map)
     std::uniform_int_distribution<std::size_t> dist(0, availableMaps.size() - 1);
     std::string chosenMap = availableMaps[dist(localRng)];
 
-    // Gán tên file ảnh để hệ thống đồ họa vẽ đúng (ví dụ: map_level_6.1)
     block.mapImageKey = "map_level_" + chosenMap;
 
-    // Tải cấu hình làn đường (Xe/Động vật/An toàn) và nắp cống từ file txt tương ứng
     std::string txtFilePath = "assets/map/map_level_" + chosenMap + ".txt";
 
-    // Gọi hàm loadMapFromFile phiên bản nhận tham số std::string
     if (!loadMapFromFile(txtFilePath, block.lanes, block.manholeCols, block.shieldCols)) {
-        // Nếu không tìm thấy file txt, sinh cấu hình an toàn mặc định để không crash game
         block.lanes = generateLaneLayout(block.blockID * 2654435761u, block.blockID == 0);
     }
-    // -----------------------------------------
 
     m_nextEndY = block.startY;
     m_blocks.push_front(block);

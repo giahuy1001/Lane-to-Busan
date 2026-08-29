@@ -1,7 +1,3 @@
-/**
- * @file UIManager.h
- * @brief Central controller for the game user interface, screen state machine, UI assets, and UI-owned services.
- */
 #pragma once
 
 #include <SFML/Graphics.hpp>
@@ -25,55 +21,26 @@
 #include <functional>
 #include <optional>
 
-/**
- * @brief Coordinates the complete game user interface.
- *
- * UIManager owns the screen state machine, translates input into UI actions,
- * and keeps seasonal artwork, settings, persistence, and gameplay presentation synchronized.
- */
+
 class UIManager
 {
 public:
-    /**
-     * @brief Performs the uimanager operation while preserving the current UI state invariants.
-     * @param Input required by this UI operation.
-     */
     explicit UIManager(sf::RenderWindow& window);
     ~UIManager();
 
-    /**
-     * @brief Executes one complete UI lifecycle until the application closes.
-     */
     void run();
 
-    /**
-     * @brief Loads a complete seasonal asset set atomically so a failed asset never leaves a mixed theme on screen.
-     * @param Input required by this UI operation.
-     * @return Result produced by this UI operation.
-     */
     bool setTheme(const std::string& seasonName);
     const std::string& currentTheme() const { return currentTheme_; }
 
 private:
 
-    /**
-     * @brief Routes queued input to exactly one state handler so modal input cannot leak into the underlying screen.
-     */
     void handleEvents();
-    /**
-     * @brief Advances state that depends on elapsed time after input has established the current intent.
-     * @param Input required by this UI operation.
-     */
+
     void update(float dt);
-    /**
-     * @brief Draws the active screen before any modal, preserving the modal as the topmost interaction layer.
-     */
+
     void render();
 
-    /**
-     * @brief Handles input for the startup loading screen.
-     * @param Input required by this UI operation.
-     */
     void handleLoading (const sf::Event& e);
     /**
      * @brief Performs the handle main menu operation while preserving the current UI state invariants.
@@ -670,22 +637,14 @@ private:
     ///< Internal storage used to coordinate UI state and rendering.
     sf::Sprite trafficLightSprite_;
 
-    ///< Internal storage used to coordinate UI state and rendering.
     int  loadTabModeIdx_  = 0;
-    ///< Internal storage used to coordinate UI state and rendering.
     int  selectedSlotIdx_ = -1;
-    ///< Internal storage used to coordinate UI state and rendering.
     bool e_isMouseOverBack = false;
 
-    ///< Internal storage used to coordinate UI state and rendering.
     SaveStore     saves_;
-    ///< Internal storage used to coordinate UI state and rendering.
     RankingStore  ranks_;
-    ///< Internal storage used to coordinate UI state and rendering.
     ProgressStore prog_;
-    ///< Internal storage used to coordinate UI state and rendering.
     SettingsStore sets_;
 
-    ///< Internal storage used to coordinate UI state and rendering.
     AudioManager audio_;
 };

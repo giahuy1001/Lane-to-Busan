@@ -1419,7 +1419,15 @@ void UIManager::update(float dt)
                     int row = static_cast<int>((playerPos.y - block.startY) / Grid::CELL_SIZE);
                     if (row >= 0 && row < LANES_PER_BLOCK) {
                         if (Grid::isPlayableColumn(playerCol) && block.manholeCols[row] == playerCol) {
-                            steppedOnManhole = true;
+
+                            float holeCenterX = Grid::columnCenter(playerCol);
+                            float holeCenterY = Grid::rowCenter(block.startY, row);
+                          
+                            if (std::abs(playerPos.x - holeCenterX) <= 10.0f &&
+                                std::abs(playerPos.y - holeCenterY) <= 10.0f)
+                            {
+                                steppedOnManhole = true;
+                            }
                         }
                     }
                     break;
@@ -1430,13 +1438,16 @@ void UIManager::update(float dt)
         if (state_ == UIState::ClassicPlay) checkManhole(classicMap_.getBlocks());
         else if (state_ == UIState::EndlessPlay) checkManhole(endlessMap_.getBlocks());
 
-        if (steppedOnManhole) {
+        // Gọi animation lọt hố 1 lần duy nhất
+        if (steppedOnManhole && !player_.isFalling()) {
             audio_.playFallSound();
             audio_.pauseVehicleAmbience();
-            player_.kill();
+            player_.startFalling();
+        }
 
-            // Endless and classic maps use different generation data, so the renderer follows the active mode rather than inferring it from assets.
-    if (state_ == UIState::EndlessPlay) {
+        // Chờ đến khi animation thu nhỏ hoàn tất mới đưa vào GameOver
+        if (player_.isFallAnimationDone()) {
+            if (state_ == UIState::EndlessPlay) {
                 finishEndlessRun();
             }
             else {
@@ -1445,7 +1456,7 @@ void UIManager::update(float dt)
                 ctx_.classicSec = static_cast<int>(elapsedPlaySec_);
                 setState(UIState::GameOver);
             }
-            return;
+            return; // Dừng update frame này
         }
 
     }
@@ -1646,7 +1657,7 @@ void UIManager::update(float dt)
                 }
             }
 
-            if (hitObstacle) {
+            if (hitObstacle && !player_.isFalling()) {
                 if (player_.isInvincible()) {
 
                 }
@@ -1785,6 +1796,8 @@ void UIManager::finishEndlessRun()
  */
 void UIManager::updateCamera(float dt)
 {
+    if (player_.isFalling()) return;
+
     if (state_ == UIState::EndlessPlay)
     {
 
@@ -2781,10 +2794,10 @@ void UIManager::renderSetting()
             knob.setPosition({ b.position.x + b.size.x * value / 100.f, b.position.y + b.size.y * .5f });
             win_.draw(knob);
         }
-        sf::Text label(font_, name + ": " + std::to_string(value) + "%", 22); label.setFillColor(sf::Color::White); label.setPosition({b.position.x,b.position.y-32.f}); win_.draw(label);
+        //sf::Text label(font_, name + ": " + std::to_string(value) + "%", 22); label.setFillColor(sf::Color::White); label.setPosition({b.position.x,b.position.y-32.f}); win_.draw(label);
     };
-    slider(kSfxTrackBounds, cfg_.volume, "SFX");
-    slider(kMusicTrackBounds, cfg_.musicVolume, "Music");
+    slider(kSfxTrackBounds, cfg_.volume, "");
+    slider(kMusicTrackBounds, cfg_.musicVolume, "");
     win_.setView(uiView_);
 }
 

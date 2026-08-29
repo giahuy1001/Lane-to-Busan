@@ -11,10 +11,8 @@ protected:
     sf::Sprite* sprite;
 
 public:
-    //constructor
     CGameObject(float startX, float startY, float w, float h);
 
-    //destructor
     virtual ~CGameObject();
 
     virtual void draw(sf::RenderWindow& window, float cameraY);

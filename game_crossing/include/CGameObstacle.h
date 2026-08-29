@@ -15,7 +15,7 @@ protected:
 
     int currentFrame = 0;
     float animTimer = 0.0f;
-    float frameDuration = 0.1f; // Tốc độ lật frame
+    float frameDuration = 0.1f; 
     int totalFrames = 1;
     int frameCols = 1;
     int frameWidth = 0;
@@ -23,12 +23,10 @@ protected:
 
     void updateAnimation(float dt);
 public:
-    // recall constructor to reinitialize position, size, and speed
     CObstacle(float startX, float startY, float w, float h, float spd, direction dir)
         : CGameObject(startX, startY, w, h), speed{ spd }, dir{ dir } {
     }
 
-    // virtual move function
     virtual void move(float dt) = 0;
 
     direction getDirection() {

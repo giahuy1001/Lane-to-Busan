@@ -1,5 +1,4 @@
 #pragma once
-
 #include <cstdint>
 #include <array>
 #include <deque>
@@ -7,8 +6,6 @@
 #include <string>
 #include <vector>
 
-// World-space Y grows downward. Moving "up" therefore decreases Y. A block is
-// data-only; rendering is owned by UIManager (or later by the biome renderer).
 enum class BiomeType : std::uint8_t {
     Swamp = 0,
     Urban,
@@ -30,17 +27,15 @@ std::array<LaneType, LANES_PER_BLOCK> generateLaneLayout(std::uint32_t seed,
 
 struct MapBlock {
     std::uint32_t blockID{ 0 };
-    // Stem of the artwork file used by this block, e.g. "map_level_6.1".
-    // Keeping it with lane data prevents Endless visual/data desynchronizing.
     std::string mapImageKey;
     BiomeType biome{ BiomeType::Swamp };
     float startY{ 0.f };
     float endY{ 0.f };
-    // Row 0 is the top row, row 8 is the bottom row of the block.
+
     std::array<LaneType, LANES_PER_BLOCK> lanes{};
 
     std::array<int, LANES_PER_BLOCK> manholeCols = { -1, -1, -1, -1, -1, -1, -1, -1, -1 };
-    std::array<int, LANES_PER_BLOCK> shieldCols = { -1, -1, -1, -1, -1, -1, -1, -1, -1 }; // THÊM DÒNG NÀY
+    std::array<int, LANES_PER_BLOCK> shieldCols = { -1, -1, -1, -1, -1, -1, -1, -1, -1 }; 
 
     float height() const { return endY - startY; }
     bool contains(float worldY) const { return worldY >= startY && worldY <= endY; }

@@ -13,14 +13,12 @@ static sf::Texture& getCatTexture(direction dir) {
     return (dir == RIGHT) ? tRight : tLeft;
 }
 
-// Standard bounding box and moderate base speed
 CCat::CCat(float startX, float startY, direction dir)
     : CAnimal(startX, startY, 40.0f, 40.0f, 150.0f, dir), burstTimer(0.0f), isBursting(false) {
 
     sf::Texture& tex = getCatTexture(dir);
     sprite = new sf::Sprite(tex);
 
-    // 8 cột, 1 hàng = 8 frames
     totalFrames = 8;
     frameCols = 8;
     frameWidth = static_cast<int>(tex.getSize().x / 8);
@@ -39,7 +37,6 @@ void CCat::move(float dt) {
         burstTimer = 0.0f;
     }
 
-    // Apply BOTH the burst behavior AND the Endless mode scaling
     float currentSpeed = (isBursting ? (speed * 3.0f) : speed) * speedMultiplier;
 
     if (dir == RIGHT) {
@@ -49,7 +46,6 @@ void CCat::move(float dt) {
         x -= currentSpeed * dt;
     }
 
-    // Chạy nhanh thì animation đạp chân cũng nhanh theo
     frameDuration = isBursting ? 0.04f : 0.08f;
     updateAnimation(dt);
 }

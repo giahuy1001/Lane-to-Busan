@@ -26,15 +26,8 @@ const std::vector<RunRecord>& RankingStore::vec(GameMode m) const
     return (m == GameMode::Classic) ? classic_ : endless_;
 }
 
-// -------- sort comparators (the spec's core algorithmic logic) --------
-
 bool RankingStore::classicLess(const RunRecord& a, const RunRecord& b)
 {
-    // a should come BEFORE b in the sorted list iff a is BETTER.
-    //  1) higher level wins  -> a better iff a.level > b.level
-    //  2) tie on level: shorter time wins -> a better iff a.elapsedSec < b.elapsedSec
-    //  3) tie on time: earlier savedAtUnix wins -> a better iff a.savedAtUnix < b.savedAtUnix
-    //  4) tie: name asc (a better iff a.name < b.name)
     if (a.level        != b.level)        return a.level        >  b.level;
     if (a.elapsedSec   != b.elapsedSec)   return a.elapsedSec   <  b.elapsedSec;
     if (a.savedAtUnix  != b.savedAtUnix)  return a.savedAtUnix  <  b.savedAtUnix;
@@ -43,17 +36,11 @@ bool RankingStore::classicLess(const RunRecord& a, const RunRecord& b)
 
 bool RankingStore::endlessLess(const RunRecord& a, const RunRecord& b)
 {
-    //  1) higher score wins
-    //  2) tie on score: longer time wins (survived more)
-    //  3) tie on time: earlier savedAtUnix wins
-    //  4) tie: name asc
     if (a.score        != b.score)        return a.score        >  b.score;
     if (a.elapsedSec   != b.elapsedSec)   return a.elapsedSec   >  b.elapsedSec;
     if (a.savedAtUnix  != b.savedAtUnix)  return a.savedAtUnix  <  b.savedAtUnix;
     return a.name < b.name;
 }
-
-// -------- persistence --------
 
 std::string RankingStore::serialize(const RunRecord& r)
 {

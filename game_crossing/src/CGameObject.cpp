@@ -17,7 +17,6 @@ void CGameObject::draw(sf::RenderWindow& window, float cameraY) {
         window.draw(*sprite);
     }
     else {
-        // DEBUG FALLBACK: Draw a bright red box for obstacles
         sf::RectangleShape debugBox({ width, height });
         debugBox.setPosition({ x, y - cameraY });
         debugBox.setFillColor(sf::Color::Red);

@@ -19,6 +19,8 @@ void CPlayer::resetPosition() {
     targetX_ = x; targetY_ = y;
     moving_ = false; hasShield_ = false; invincibleTimer_ = 0.f;
     facingDir_ = 0; animFrame_ = 1; animTimer_ = 0.f;
+    isFalling_ = false;
+    fallScale_ = 1.0f;
     revive();
 }
 
@@ -77,7 +79,6 @@ void CPlayer::moveByGridStep(float dx, float dy)
 {
     if (!alive_) return;
 
-    // Khoá phím: Chỉ cho phép bước tiếp khi đã đến (hoặc sắp đến) đích của bước trước đó
     if (std::abs(x - targetX_) > 5.f || std::abs(y - targetY_) > 5.f) return;
 
     float nextX = targetX_ + dx;
@@ -98,15 +99,23 @@ void CPlayer::moveByGridStep(float dx, float dy)
 void CPlayer::update(float dt) {
     if (invincibleTimer_ > 0.f) invincibleTimer_ -= dt;
 
+    if (isFalling_) {
+        fallScale_ -= dt * 3.0f;
+        if (fallScale_ < 0.f) fallScale_ = 0.f;
+
+        y += 120.0f * dt;
+
+        return; 
+    }
+
     bool isMovingNow = false;
 
-    // 1. DI CHUYỂN MƯỢT (Nội suy trục X và Y tiến dần về đích)
     if (std::abs(x - targetX_) > 0.1f || std::abs(y - targetY_) > 0.1f) {
         isMovingNow = true;
 
         if (x < targetX_) {
             x += moveSpeed_ * dt;
-            if (x > targetX_) x = targetX_; // Tránh đi quá lố
+            if (x > targetX_) x = targetX_; 
         }
         else if (x > targetX_) {
             x -= moveSpeed_ * dt;
@@ -126,27 +135,29 @@ void CPlayer::update(float dt) {
         moving_ = false;
     }
 
-    // 2. LÀM CHẬM ANIMATION
+
     if (isMovingNow) {
         animTimer_ += dt;
-        // Cứ mỗi 0.1 giây mới nhấc chân 1 lần (tạo cảm giác đi bộ chân thật)
+
         if (animTimer_ >= 0.1f) {
             animFrame_ = (animFrame_ == 0) ? 2 : 0;
             animTimer_ = 0.f;
         }
     }
     else {
-        animFrame_ = 1; // Đứng im chụm chân
+        animFrame_ = 1; 
         animTimer_ = 0.f;
     }
 }
 
 void CPlayer::draw(sf::RenderWindow& window, float cameraY) {
+    if (isFalling_ && fallScale_ <= 0.f) return;
+
     if (invincibleTimer_ > 0.f) {
         if (static_cast<int>(invincibleTimer_ * 15.f) % 2 == 0) return;
     }
 
-    CharacterRenderer::draw(window, skinID_, { x, y - cameraY }, radius_, facingDir_, animFrame_);
+    CharacterRenderer::draw(window, skinID_, { x, y - cameraY }, radius_ * fallScale_, facingDir_, animFrame_);
 }
 
 bool CPlayer::isImpact(CVehicle* vehicle) {
@@ -163,3 +174,17 @@ void CPlayer::giveShield() { hasShield_ = true; }
 bool CPlayer::hasShield() const { return hasShield_; }
 void CPlayer::consumeShield() { hasShield_ = false; invincibleTimer_ = 1.0f; }
 bool CPlayer::isInvincible() const { return invincibleTimer_ > 0.f; }
+
+void CPlayer::startFalling() {
+    isFalling_ = true;
+    fallScale_ = 1.0f;
+    kill(); 
+}
+
+bool CPlayer::isFalling() const {
+    return isFalling_;
+}
+
+bool CPlayer::isFallAnimationDone() const {
+    return isFalling_ && fallScale_ <= 0.f;
+}

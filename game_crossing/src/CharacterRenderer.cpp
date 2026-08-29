@@ -1,7 +1,3 @@
-/**
- * @file CharacterRenderer.cpp
- * @brief Implements UI rendering and interaction behavior.
- */
 #include "CharacterRenderer.h"
 #include <iostream>
 

@@ -14,15 +14,12 @@ static sf::Texture& getDeerTexture(direction dir) {
     return (dir == RIGHT) ? tRight : tLeft;
 }
 
-// Larger bounding box for the deer and a slightly higher base speed
 CDeer::CDeer(float startX, float startY, direction dir)
     : CAnimal(startX, startY, 80.0f, 80.0f, 150.0f, dir), leapCycle(0.0f) {
 
     sf::Texture& tex = getDeerTexture(dir);
     sprite = new sf::Sprite(tex);
 
-    // 6 cột, 1 hàng = 6 frames
-    totalFrames = 6;
     frameCols = 6;
     frameWidth = static_cast<int>(tex.getSize().x / 6);
     frameHeight = static_cast<int>(tex.getSize().y);
@@ -37,7 +34,6 @@ void CDeer::move(float dt) {
 
     float leapMultiplier = std::abs(std::sin(leapCycle)) * 2.5f;
 
-    // Apply BOTH the leap math AND the Endless mode scaling
     float currentSpeed = (speed + (speed * leapMultiplier)) * speedMultiplier;
 
     if (dir == RIGHT) {

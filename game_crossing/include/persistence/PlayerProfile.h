@@ -2,13 +2,6 @@
 #include <string>
 #include <cstdint>
 
-// ---------------------------------------------------------------------
-//  Shared value types for the persistence layer.
-//
-//  RunRecord  - one save slot or one ranking row.
-//  GameMode   - Classic (10 levels) vs Endless (high score).
-//  GraphicChoice - character + background selection (re-used by SaveStore).
-// ---------------------------------------------------------------------
 
 enum class GameMode : unsigned char
 {
@@ -20,10 +13,10 @@ struct RunRecord
 {
     std::string  name;
     GameMode     mode = GameMode::Classic;
-    int          level = 0;     // Classic: highest level reached (1..10)
-    int          elapsedSec = 0;     // Classic: total time; Endless: survival time
-    int          score = 0;     // Endless: score; Classic: 0
-    std::int64_t savedAtUnix = 0;     // tiebreaker + display "saved on"
+    int          level = 0;     
+    int          elapsedSec = 0;     
+    int          score = 0;    
+    std::int64_t savedAtUnix = 0;     
 
     float        playerX = 0.f;
     float        playerY = 0.f;

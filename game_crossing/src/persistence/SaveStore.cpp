@@ -47,7 +47,6 @@ void SaveStore::push(const RunRecord& r)
 
     if (cnt >= cap)
     {
-        // FIFO eviction: drop slot 0, shift 1->0, 2->1, write new into 2.
         a[0] = a[1];
         a[1] = a[2];
         a[2] = r;
@@ -91,7 +90,6 @@ std::string SaveStore::serialize(const RunRecord& r)
         << r.elapsedSec << '|'
         << r.score << '|'
         << r.savedAtUnix << '|'
-        // Ghi thêm tọa độ
         << r.playerX << '|'
         << r.playerY << '|'
         << r.cameraY;
@@ -115,7 +113,6 @@ bool SaveStore::deserialize(const std::string& line, RunRecord& out)
     if (!(ss >> bar))    return false;
     if (!(ss >> ts))     return false;
 
-    // Đọc thêm tọa độ (dùng if để tránh lỗi nếu đọc nhầm file save cũ)
     if (ss >> bar) {
         if (!(ss >> out.playerX)) return false;
         if (!(ss >> bar)) return false;
