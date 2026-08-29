@@ -3,20 +3,20 @@
 
 class CGameObject {
 protected:
-    float x;
-    float y;
-    float width;
-    float height;
+	float x;
+	float y;
+	float width;
+	float height;
 
-    sf::Sprite* sprite;
+	sf::Sprite* sprite;
 
 public:
-    CGameObject(float startX, float startY, float w, float h);
+	CGameObject(float startX, float startY, float w, float h);
 
-    virtual ~CGameObject();
+	virtual ~CGameObject();
 
-    virtual void draw(sf::RenderWindow& window, float cameraY);
-    sf::FloatRect getBounds() const {
-        return sf::FloatRect({ x, y }, { width, height });
-    }
+	virtual void draw(sf::RenderWindow& window, float cameraY);
+	sf::FloatRect getBounds() const {
+		return sf::FloatRect({ x, y }, { width, height });
+	}
 };

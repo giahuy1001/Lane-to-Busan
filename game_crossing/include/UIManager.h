@@ -1,5 +1,4 @@
 #pragma once
-
 #include <SFML/Graphics.hpp>
 #include "AudioManager.h"
 #include "UIState.h"
@@ -25,626 +24,226 @@
 class UIManager
 {
 public:
-    explicit UIManager(sf::RenderWindow& window);
-    ~UIManager();
+	explicit UIManager(sf::RenderWindow& window);
+	~UIManager();
 
-    void run();
+	void run();
 
-    bool setTheme(const std::string& seasonName);
-    const std::string& currentTheme() const { return currentTheme_; }
+	bool setTheme(const std::string& seasonName);
+	const std::string& currentTheme() const { return currentTheme_; }
 
 private:
 
-    void handleEvents();
+	void handleEvents();
+	void update(float dt);
+	void render();
+	void handleLoading(const sf::Event& e);
+	void handleMainMenu(const sf::Event& e);
+	void handleModeSel(const sf::Event& e);
+	void handleName(const sf::Event& e);
+	void handleLvlSel(const sf::Event& e);
+	void handleSetting(const sf::Event& e);
+	void handleGraphic(const sf::Event& e);
+	void handleLoad(const sf::Event& e);
+	void handleRanking(const sf::Event& e);
+	void handleHelp(const sf::Event& e);
+	void handlePlay(const sf::Event& e);
+	void handleGameOver(const sf::Event& e);
+	void handlePause(const sf::Event& e);
+	void handleModal(const sf::Event& e);
+	void handleBack();
+	void setState(UIState s);
+	void rebuildButtons();
+	void moveFocus(int dir);
+	void activateFocused();
+	void drawBackground();
+	void drawMainMenuHoverGlow();
+	void drawMainMenuDebugOverlay();
+	void drawActiveDebugHitboxes();
+	void drawMouseDebugInfo();
+	void drawDebugAudioMixer();
+	void drawBackIcon();
+	void drawModalOverlay();
+	void drawGameplaySidebarHitboxes();
+	void drawCenteredText(const std::string& s, float y,
+		unsigned int size = 28,
+		sf::Color color = sf::Color::White,
+		bool bold = false);
 
-    void update(float dt);
+	static bool isValidNameChar(std::uint32_t c);
+	static bool isValidName(const std::string& s);
+	void renderLoading();
+	void renderMainMenu();
+	void renderModeSel();
+	void renderName();
+	void renderLvlSel();
+	void renderSetting();
+	void renderGraphic();
+	void renderLoad();
+	void renderRanking();
+	void renderHelp();
 
-    void render();
+	sf::FloatRect instructionScreenBounds() const;
 
-    void handleLoading (const sf::Event& e);
-    /**
-     * @brief Performs the handle main menu operation while preserving the current UI state invariants.
-     * @param Input required by this UI operation.
-     */
-    void handleMainMenu(const sf::Event& e);
-    /**
-     * @brief Performs the handle mode sel operation while preserving the current UI state invariants.
-     * @param Input required by this UI operation.
-     */
-    void handleModeSel (const sf::Event& e);
-    /**
-     * @brief Performs the handle name operation while preserving the current UI state invariants.
-     * @param Input required by this UI operation.
-     */
-    void handleName    (const sf::Event& e);
-    /**
-     * @brief Performs the handle lvl sel operation while preserving the current UI state invariants.
-     * @param Input required by this UI operation.
-     */
-    void handleLvlSel  (const sf::Event& e);
-    /**
-     * @brief Performs the handle setting operation while preserving the current UI state invariants.
-     * @param Input required by this UI operation.
-     */
-    void handleSetting (const sf::Event& e);
-    /**
-     * @brief Performs the handle graphic operation while preserving the current UI state invariants.
-     * @param Input required by this UI operation.
-     */
-    void handleGraphic (const sf::Event& e);
-    /**
-     * @brief Performs the handle load operation while preserving the current UI state invariants.
-     * @param Input required by this UI operation.
-     */
-    void handleLoad    (const sf::Event& e);
-    /**
-     * @brief Performs the handle ranking operation while preserving the current UI state invariants.
-     * @param Input required by this UI operation.
-     */
-    void handleRanking (const sf::Event& e);
-    /**
-     * @brief Performs the handle help operation while preserving the current UI state invariants.
-     * @param Input required by this UI operation.
-     */
-    void handleHelp    (const sf::Event& e);
-    /**
-     * @brief Performs the handle play operation while preserving the current UI state invariants.
-     * @param Input required by this UI operation.
-     */
-    void handlePlay    (const sf::Event& e);
-    /**
-     * @brief Performs the handle game over operation while preserving the current UI state invariants.
-     * @param Input required by this UI operation.
-     */
-    void handleGameOver(const sf::Event& e);
-    /**
-     * @brief Performs the handle pause operation while preserving the current UI state invariants.
-     * @param Input required by this UI operation.
-     */
-    void handlePause   (const sf::Event& e);
+	sf::FloatRect instructionTextBounds() const;
 
-    /**
-     * @brief Consumes dialog input before state input to prevent an action from being applied twice.
-     * @param Input required by this UI operation.
-     */
-    void handleModal(const sf::Event& e);
-    /**
-     * @brief Performs the handle back operation while preserving the current UI state invariants.
-     */
-    void handleBack();
-    /**
-     * @brief Changes the screen through one path to keep focus, controls, and transition context synchronized.
-     * @param Input required by this UI operation.
-     */
-    void setState(UIState s);
-    /**
-     * @brief Builds controls after each transition so callbacks always belong to the active screen.
-     */
-    void rebuildButtons();
-    /**
-     * @brief Performs the move focus operation while preserving the current UI state invariants.
-     * @param Input required by this UI operation.
-     */
-    void moveFocus(int dir);
-    /**
-     * @brief Performs the activate focused operation while preserving the current UI state invariants.
-     */
-    void activateFocused();
+	void scrollInstruction(float delta);
+	void renderPlay();
+	void renderGameOver();
+	void renderPause();
+	void drawMapBlock(const MapBlock& block, float cameraY);
+	std::string mapImageKey(const MapBlock& block) const;
+	void drawPlayer();
+	void resetGameplay();
+	void updateCamera(float dt);
+	float maxWalkablePlayerY() const;
+	bool isEndlessPlayerOffscreen() const;
+	void finishEndlessRun();
 
-    /**
-     * @brief Performs the draw background operation while preserving the current UI state invariants.
-     */
-    void drawBackground();
-    /**
-     * @brief Performs the draw main menu hover glow operation while preserving the current UI state invariants.
-     */
-    void drawMainMenuHoverGlow();
-    /**
-     * @brief Performs the draw main menu debug overlay operation while preserving the current UI state invariants.
-     */
-    void drawMainMenuDebugOverlay();
-    /**
-     * @brief Performs the draw active debug hitboxes operation while preserving the current UI state invariants.
-     */
-    void drawActiveDebugHitboxes();
-    /**
-     * @brief Performs the draw mouse debug info operation while preserving the current UI state invariants.
-     */
-    void drawMouseDebugInfo();
-    /**
-     * @brief Performs the draw debug audio mixer operation while preserving the current UI state invariants.
-     */
-    void drawDebugAudioMixer();
-    /**
-     * @brief Performs the draw back icon operation while preserving the current UI state invariants.
-     */
-    void drawBackIcon();
-    /**
-     * @brief Performs the draw modal overlay operation while preserving the current UI state invariants.
-     */
-    void drawModalOverlay();
-    /**
-     * @brief Performs the draw gameplay sidebar hitboxes operation while preserving the current UI state invariants.
-     */
-    void drawGameplaySidebarHitboxes();
-    void drawCenteredText(const std::string& s, float y,
-                          unsigned int size = 28,
-                          sf::Color color = sf::Color::White,
-    ///< Internal storage used to coordinate UI state and rendering.
-                          bool bold = false);
+	void returnFromGameOver();
+	sf::Vector2f toUiCoords(sf::Vector2i pixel) const;
+	sf::Vector2f toBaseCoords(sf::Vector2i pixel) const;
+	sf::FloatRect scaledMenuBounds(std::size_t index) const;
+	int menuButtonAt(sf::Vector2i pixel) const;
+	void activateMainMenuButton(std::size_t index);
+	sf::FloatRect scaledBaseRect(const sf::FloatRect& baseRect) const;
+	void setSfxVolumeFromMouse(sf::Vector2i pixel);
+	void setMusicVolumeFromMouse(sf::Vector2i pixel);
+	void applyAudioVolumes();
+	void savePausedRunAndExit();
+	bool loadGraphicPreviewThemeIcon();
+	void beginGraphicPreview();
+	bool commitGraphicPreview();
+	bool commitPreviewTheme();
+	void commitPreviewCharacter();
+	void capturePausedFrame();
 
-    /**
-     * @brief Performs the is valid name char operation while preserving the current UI state invariants.
-     * @param Input required by this UI operation.
-     * @return Result produced by this UI operation.
-     */
-    static bool isValidNameChar(std::uint32_t c);
-    /**
-     * @brief Performs the is valid name operation while preserving the current UI state invariants.
-     * @param Input required by this UI operation.
-     * @return Result produced by this UI operation.
-     */
-    static bool isValidName(const std::string& s);
+	void captureResultFrame();
+	sf::FloatRect pauseOverlayBounds() const;
+	sf::FloatRect pauseResumeBounds() const;
+	sf::FloatRect pauseOutBounds() const;
+	bool handleDebugAudioMixerKey(const sf::Event::KeyPressed& key);
+	sf::FloatRect sidebarPauseBounds() const;
+	sf::FloatRect sidebarSaveBounds() const;
+	sf::FloatRect sidebarQuitBounds() const;
+	sf::FloatRect confirmationPopupBounds() const;
+	sf::FloatRect confirmationYesBounds() const;
+	sf::FloatRect confirmationNoBounds() const;
+	void saveCurrentRun();
+	void startClassicLevel(int level);
+	void confirmName();
+	void selectGameMode(StateContext::Mode mode);
+	sf::FloatRect gameModeScreenBounds() const;
+	sf::FloatRect gameModeButtonBounds(std::size_t index) const;
 
-    /**
-     * @brief Draws the loading artwork, blinking prompt, and zoom transition.
-     */
-    void renderLoading();
-    /**
-     * @brief Performs the render main menu operation while preserving the current UI state invariants.
-     */
-    void renderMainMenu();
-    /**
-     * @brief Performs the render mode sel operation while preserving the current UI state invariants.
-     */
-    void renderModeSel();
-    /**
-     * @brief Performs the render name operation while preserving the current UI state invariants.
-     */
-    void renderName();
-    /**
-     * @brief Performs the render lvl sel operation while preserving the current UI state invariants.
-     */
-    void renderLvlSel();
-    /**
-     * @brief Performs the render setting operation while preserving the current UI state invariants.
-     */
-    void renderSetting();
-    /**
-     * @brief Performs the render graphic operation while preserving the current UI state invariants.
-     */
-    void renderGraphic();
-    /**
-     * @brief Performs the render load operation while preserving the current UI state invariants.
-     */
-    void renderLoad();
-    /**
-     * @brief Performs the render ranking operation while preserving the current UI state invariants.
-     */
-    void renderRanking();
-    /**
-     * @brief Performs the render help operation while preserving the current UI state invariants.
-     */
-    void renderHelp();
-    /** Returns the centered on-screen bounds of the active Instruction.png artwork. */
-    sf::FloatRect instructionScreenBounds() const;
-    /** Returns the scrollable text region inside the centered instruction artwork. */
-    sf::FloatRect instructionTextBounds() const;
-    /** Moves the help text while clamping it to the first and last content line. */
-    void scrollInstruction(float delta);
-    /**
-     * @brief Draws gameplay in layer order so world actors remain behind HUD and sidebar controls.
-     */
-    void renderPlay();
-    /**
-     * @brief Performs the render game over operation while preserving the current UI state invariants.
-     */
-    void renderGameOver();
-    /**
-     * @brief Performs the render pause operation while preserving the current UI state invariants.
-     */
-    void renderPause();
-    /**
-     * @brief Renders a map block with the camera offset while collision continues to use stable world coordinates.
-     * @param Input required by this UI operation.
-     */
-    void drawMapBlock(const MapBlock& block, float cameraY);
-    /**
-     * @brief Uses the block-selected artwork key to keep rendered lanes aligned with the generated map data.
-     * @param Input required by this UI operation.
-     * @return Result produced by this UI operation.
-     */
-    std::string mapImageKey(const MapBlock& block) const;
-    /**
-     * @brief Performs the draw player operation while preserving the current UI state invariants.
-     */
-    void drawPlayer();
-    /**
-     * @brief Performs the reset gameplay operation while preserving the current UI state invariants.
-     */
-    void resetGameplay();
-    /**
-     * @brief Keeps the player readable on screen while allowing world coordinates to remain independent of the viewport.
-     * @param Input required by this UI operation.
-     */
-    void updateCamera(float dt);
-    /**
-     * @brief Performs the max walkable player y operation while preserving the current UI state invariants.
-     * @return Result produced by this UI operation.
-     */
-    float maxWalkablePlayerY() const;
-    /**
-     * @brief Performs the is endless player offscreen operation while preserving the current UI state invariants.
-     * @return Result produced by this UI operation.
-     */
-    bool isEndlessPlayerOffscreen() const;
-    /**
-     * @brief Performs the finish endless run operation while preserving the current UI state invariants.
-     */
-    void finishEndlessRun();
-    /** Stores the completed run once, then returns the result panel to Main Menu. */
-    void returnFromGameOver();
-    /**
-     * @brief Converts pixels through the UI view so input follows letterboxing and view scaling.
-     * @param Input required by this UI operation.
-     * @return Result produced by this UI operation.
-     */
-    sf::Vector2f toUiCoords(sf::Vector2i pixel) const;
-    /**
-     * @brief Converts pixels into authored-art coordinates so one set of hitboxes works at every window size.
-     * @param Input required by this UI operation.
-     * @return Result produced by this UI operation.
-     */
-    sf::Vector2f toBaseCoords(sf::Vector2i pixel) const;
-    /**
-     * @brief Performs the scaled menu bounds operation while preserving the current UI state invariants.
-     * @param Input required by this UI operation.
-     * @return Result produced by this UI operation.
-     */
-    sf::FloatRect scaledMenuBounds(std::size_t index) const;
-    /**
-     * @brief Performs the menu button at operation while preserving the current UI state invariants.
-     * @param Input required by this UI operation.
-     * @return Result produced by this UI operation.
-     */
-    int menuButtonAt(sf::Vector2i pixel) const;
-    /**
-     * @brief Performs the activate main menu button operation while preserving the current UI state invariants.
-     * @param Input required by this UI operation.
-     */
-    void activateMainMenuButton(std::size_t index);
-    /**
-     * @brief Scales authored hitboxes with the artwork, preventing click targets from drifting after a resize.
-     * @param Input required by this UI operation.
-     * @return Result produced by this UI operation.
-     */
-    sf::FloatRect scaledBaseRect(const sf::FloatRect& baseRect) const;
-    /**
-     * @brief Performs the set sfx volume from mouse operation while preserving the current UI state invariants.
-     * @param Input required by this UI operation.
-     */
-    void setSfxVolumeFromMouse(sf::Vector2i pixel);
-    /**
-     * @brief Performs the set music volume from mouse operation while preserving the current UI state invariants.
-     * @param Input required by this UI operation.
-     */
-    void setMusicVolumeFromMouse(sf::Vector2i pixel);
-    /**
-     * @brief Applies both volume categories together so persisted settings and live audio remain consistent.
-     */
-    void applyAudioVolumes();
-    /**
-     * @brief Performs the save paused run and exit operation while preserving the current UI state invariants.
-     */
-    void savePausedRunAndExit();
-    /**
-     * @brief Performs the load graphic preview theme icon operation while preserving the current UI state invariants.
-     * @return Result produced by this UI operation.
-     */
-    bool loadGraphicPreviewThemeIcon();
-    /**
-     * @brief Performs the begin graphic preview operation while preserving the current UI state invariants.
-     */
-    void beginGraphicPreview();
-    /**
-     * @brief Performs the commit graphic preview operation while preserving the current UI state invariants.
-     * @return Result produced by this UI operation.
-     */
-    bool commitGraphicPreview();
-    /**
-     * @brief Performs the commit preview theme operation while preserving the current UI state invariants.
-     * @return Result produced by this UI operation.
-     */
-    bool commitPreviewTheme();
-    /**
-     * @brief Performs the commit preview character operation while preserving the current UI state invariants.
-     */
-    void commitPreviewCharacter();
-    /**
-     * @brief Performs the capture paused frame operation while preserving the current UI state invariants.
-     */
-    void capturePausedFrame();
-    /** Captures the last gameplay frame once before displaying a result panel. */
-    void captureResultFrame();
-    /**
-     * @brief Performs the pause overlay bounds operation while preserving the current UI state invariants.
-     * @return Result produced by this UI operation.
-     */
-    sf::FloatRect pauseOverlayBounds() const;
-    /**
-     * @brief Performs the pause resume bounds operation while preserving the current UI state invariants.
-     * @return Result produced by this UI operation.
-     */
-    sf::FloatRect pauseResumeBounds() const;
-    /**
-     * @brief Performs the pause out bounds operation while preserving the current UI state invariants.
-     * @return Result produced by this UI operation.
-     */
-    sf::FloatRect pauseOutBounds() const;
-    /**
-     * @brief Performs the handle debug audio mixer key operation while preserving the current UI state invariants.
-     * @param Input required by this UI operation.
-     * @return Result produced by this UI operation.
-     */
-    bool handleDebugAudioMixerKey(const sf::Event::KeyPressed& key);
-    /**
-     * @brief Performs the sidebar pause bounds operation while preserving the current UI state invariants.
-     * @return Result produced by this UI operation.
-     */
-    sf::FloatRect sidebarPauseBounds() const;
-    /**
-     * @brief Performs the sidebar save bounds operation while preserving the current UI state invariants.
-     * @return Result produced by this UI operation.
-     */
-    sf::FloatRect sidebarSaveBounds() const;
-    /**
-     * @brief Performs the sidebar quit bounds operation while preserving the current UI state invariants.
-     * @return Result produced by this UI operation.
-     */
-    sf::FloatRect sidebarQuitBounds() const;
-    /**
-     * @brief Performs the confirmation popup bounds operation while preserving the current UI state invariants.
-     * @return Result produced by this UI operation.
-     */
-    sf::FloatRect confirmationPopupBounds() const;
-    /**
-     * @brief Performs the confirmation yes bounds operation while preserving the current UI state invariants.
-     * @return Result produced by this UI operation.
-     */
-    sf::FloatRect confirmationYesBounds() const;
-    /**
-     * @brief Performs the confirmation no bounds operation while preserving the current UI state invariants.
-     * @return Result produced by this UI operation.
-     */
-    sf::FloatRect confirmationNoBounds() const;
-    /**
-     * @brief Performs the save current run operation while preserving the current UI state invariants.
-     */
-    void saveCurrentRun();
-    /**
-     * @brief Performs the start classic level operation while preserving the current UI state invariants.
-     * @param Input required by this UI operation.
-     */
-    void startClassicLevel(int level);
-    /**
-     * @brief Performs the confirm name operation while preserving the current UI state invariants.
-     */
-    void confirmName();
+	sf::FloatRect resultScreenBounds() const;
 
-    /**
-     * @brief Performs the select game mode operation while preserving the current UI state invariants.
-     * @param Input required by this UI operation.
-     */
-    void selectGameMode(StateContext::Mode mode);
+	sf::FloatRect resultHomeBounds() const;
+	sf::FloatRect levelScreenBounds() const;
+	sf::FloatRect userNameScreenBounds() const;
+	sf::FloatRect levelButtonBounds(std::size_t index) const;
+	sf::FloatRect userNameInputBounds() const;
+	sf::FloatRect userNameConfirmBounds() const;
 
-    /**
-     * @brief Performs the game mode screen bounds operation while preserving the current UI state invariants.
-     * @return Result produced by this UI operation.
-     */
-    sf::FloatRect gameModeScreenBounds() const;
+	sf::RenderWindow& win_;
+	sf::View uiView_;
+	sf::Font   font_;
+	sf::Text   debugText_;
+	bool       fontLoaded_ = false;
+	sf::Texture bgTex_, settingBgTex_, graphicBgTex_, loadBgTex_, rankingBgTex_, iconThemeTex_, pauseTex_, backButtonTex_,
+		settingButtonTex_, logoTex_, iconsTex_, loadingScreen1Tex_, loadingScreen2Tex_;
+	sf::Texture scoreTableTex_, saveTex_, quitTex_;
 
-    /**
-     * @brief Performs the game mode button bounds operation while preserving the current UI state invariants.
-     * @param Input required by this UI operation.
-     * @return Result produced by this UI operation.
-     */
-    sf::FloatRect gameModeButtonBounds(std::size_t index) const;
-    /** Returns the original-size active Win/Lose panel centered in the window. */
-    sf::FloatRect resultScreenBounds() const;
-    /** Returns the artwork-local HOME button as a physical invisible hitbox. */
-    sf::FloatRect resultHomeBounds() const;
-    /**
-     * @brief Performs the level screen bounds operation while preserving the current UI state invariants.
-     * @return Result produced by this UI operation.
-     */
-    sf::FloatRect levelScreenBounds() const;
-    /**
-     * @brief Performs the user name screen bounds operation while preserving the current UI state invariants.
-     * @return Result produced by this UI operation.
-     */
-    sf::FloatRect userNameScreenBounds() const;
-    /**
-     * @brief Performs the level button bounds operation while preserving the current UI state invariants.
-     * @param Input required by this UI operation.
-     * @return Result produced by this UI operation.
-     */
-    sf::FloatRect levelButtonBounds(std::size_t index) const;
-    /**
-     * @brief Performs the user name input bounds operation while preserving the current UI state invariants.
-     * @return Result produced by this UI operation.
-     */
-    sf::FloatRect userNameInputBounds() const;
-    /**
-     * @brief Performs the user name confirm bounds operation while preserving the current UI state invariants.
-     * @return Result produced by this UI operation.
-     */
-    sf::FloatRect userNameConfirmBounds() const;
+	sf::Texture levelBgTex_, userNameBgTex_, gameModeBgTex_, winTex_, loseTex_, instructionTex_;
+	sf::Font   rankingFont_;
+	sf::Texture pauseFrameTex_;
+	sf::Texture resultFrameTex_;
+	MapBackground mapBackground_;
+	bool       assetsLoaded_ = false;
+	bool       pauseAssetLoaded_ = false;
+	bool       scoreTableAssetLoaded_ = false;
+	bool       saveAssetLoaded_ = false;
+	bool       quitAssetLoaded_ = false;
+	bool       levelBgAssetLoaded_ = false;
+	bool       userNameBgAssetLoaded_ = false;
+	bool       gameModeBgAssetLoaded_ = false;
+	bool       winAssetLoaded_ = false;
+	bool       loseAssetLoaded_ = false;
+	bool       instructionAssetLoaded_ = false;
+	float      instructionScrollOffset_ = 0.f;
+	float      instructionContentHeight_ = 0.f;
+	bool       pauseFrameValid_ = false;
+	bool       resultFrameValid_ = false;
+	std::string currentTheme_ = "winter";
+	bool       debugUi_ = false;
+	bool       debugAudioMixer_ = false;
+	std::size_t selectedAudioCategory_ = 0;
+	int        currentThemeIndex_ = 0;
+	int        previewThemeIndex_ = 0;
+	int        previewCharacterId_ = 1;
+	bool       draggingSfx_ = false;
+	bool       draggingMusic_ = false;
 
-    ///< Internal storage used to coordinate UI state and rendering.
-    sf::RenderWindow& win_;
-    ///< Internal storage used to coordinate UI state and rendering.
-    sf::View uiView_;
-    ///< Internal storage used to coordinate UI state and rendering.
-    sf::Font   font_;
-    ///< Internal storage used to coordinate UI state and rendering.
-    sf::Text   debugText_;
-    ///< Internal storage used to coordinate UI state and rendering.
-    bool       fontLoaded_ = false;
-    sf::Texture bgTex_, settingBgTex_, graphicBgTex_, loadBgTex_, rankingBgTex_, iconThemeTex_, pauseTex_, backButtonTex_,
-    ///< Internal storage used to coordinate UI state and rendering.
-                settingButtonTex_, logoTex_, iconsTex_, loadingScreen1Tex_, loadingScreen2Tex_;
-    ///< Internal storage used to coordinate UI state and rendering.
-    sf::Texture scoreTableTex_, saveTex_, quitTex_;
+	static const std::array<sf::FloatRect, 7> kMainMenuButtonBounds;
+	static const std::array<sf::FloatRect, 10> kLevelButtonBounds;
 
-    ///< Internal storage used to coordinate UI state and rendering.
-    sf::Texture levelBgTex_, userNameBgTex_, gameModeBgTex_, winTex_, loseTex_, instructionTex_;
-    ///< Internal storage used to coordinate UI state and rendering.
-    sf::Font   rankingFont_;
-    ///< Internal storage used to coordinate UI state and rendering.
-    sf::Texture pauseFrameTex_;
-    sf::Texture resultFrameTex_;
-    ///< Internal storage used to coordinate UI state and rendering.
-    MapBackground mapBackground_;
-    ///< Internal storage used to coordinate UI state and rendering.
-    bool       assetsLoaded_ = false;
-    ///< Internal storage used to coordinate UI state and rendering.
-    bool       pauseAssetLoaded_ = false;
-    ///< Internal storage used to coordinate UI state and rendering.
-    bool       scoreTableAssetLoaded_ = false;
-    ///< Internal storage used to coordinate UI state and rendering.
-    bool       saveAssetLoaded_ = false;
-    ///< Internal storage used to coordinate UI state and rendering.
-    bool       quitAssetLoaded_ = false;
-    ///< Internal storage used to coordinate UI state and rendering.
-    bool       levelBgAssetLoaded_ = false;
-    ///< Internal storage used to coordinate UI state and rendering.
-    bool       userNameBgAssetLoaded_ = false;
-    ///< Internal storage used to coordinate UI state and rendering.
-    bool       gameModeBgAssetLoaded_ = false;
-    bool       winAssetLoaded_ = false;
-    bool       loseAssetLoaded_ = false;
-    bool       instructionAssetLoaded_ = false;
-    float      instructionScrollOffset_ = 0.f;
-    float      instructionContentHeight_ = 0.f;
-    ///< Internal storage used to coordinate UI state and rendering.
-    bool       pauseFrameValid_ = false;
-    bool       resultFrameValid_ = false;
-    ///< Internal storage used to coordinate UI state and rendering.
-    std::string currentTheme_ = "winter";
-    ///< Internal storage used to coordinate UI state and rendering.
-    bool       debugUi_ = false;
-    ///< Internal storage used to coordinate UI state and rendering.
-    bool       debugAudioMixer_ = false;
-    ///< Internal storage used to coordinate UI state and rendering.
-    std::size_t selectedAudioCategory_ = 0;
-    ///< Internal storage used to coordinate UI state and rendering.
-    int        currentThemeIndex_ = 0;
-    ///< Internal storage used to coordinate UI state and rendering.
-    int        previewThemeIndex_ = 0;
-    ///< Internal storage used to coordinate UI state and rendering.
-    int        previewCharacterId_ = 1;
-    ///< Internal storage used to coordinate UI state and rendering.
-    bool       draggingSfx_ = false;
-    ///< Internal storage used to coordinate UI state and rendering.
-    bool       draggingMusic_ = false;
+	static const std::array<sf::FloatRect, 2> kGameModeButtonBounds;
+	static const sf::FloatRect kResultHomeButtonBounds;
+	static const std::array<std::string, 4> kThemeNames;
+	static const sf::FloatRect kCharacterPanelBounds, kCharacterPrevBounds, kCharacterNextBounds;
+	static const sf::FloatRect kThemePanelBounds, kThemePrevBounds, kThemeNextBounds;
+	static const sf::FloatRect kSfxTrackBounds, kSfxDecBounds, kSfxIncBounds;
+	static const sf::FloatRect kMusicTrackBounds, kMusicDecBounds, kMusicIncBounds, kSettingOkBounds;
+	static const sf::FloatRect kGraphicOkThemeBounds;
+	static const sf::FloatRect kGraphicCharacterOkBounds;
 
-    ///< Internal storage used to coordinate UI state and rendering.
-    static const std::array<sf::FloatRect, 7> kMainMenuButtonBounds;
-    ///< Internal storage used to coordinate UI state and rendering.
-    static const std::array<sf::FloatRect, 10> kLevelButtonBounds;
+	UIState        state_ = UIState::Loading;
+	UIState        stateBeforeModal_ = UIState::MainMenu;
+	Modal          modal_ = Modal::None;
+	StateContext   ctx_;
+	GameSettings   cfg_;
 
-    ///< Internal storage used to coordinate UI state and rendering.
-    static const std::array<sf::FloatRect, 2> kGameModeButtonBounds;
-    /// Original Win.png/Lose.png-local bounds for their shared HOME button.
-    static const sf::FloatRect kResultHomeButtonBounds;
-    ///< Internal storage used to coordinate UI state and rendering.
-    static const std::array<std::string, 4> kThemeNames;
-    ///< Internal storage used to coordinate UI state and rendering.
-    static const sf::FloatRect kCharacterPanelBounds, kCharacterPrevBounds, kCharacterNextBounds;
-    ///< Internal storage used to coordinate UI state and rendering.
-    static const sf::FloatRect kThemePanelBounds, kThemePrevBounds, kThemeNextBounds;
-    ///< Internal storage used to coordinate UI state and rendering.
-    static const sf::FloatRect kSfxTrackBounds, kSfxDecBounds, kSfxIncBounds;
-    ///< Internal storage used to coordinate UI state and rendering.
-    static const sf::FloatRect kMusicTrackBounds, kMusicDecBounds, kMusicIncBounds, kSettingOkBounds;
-    ///< Internal storage used to coordinate UI state and rendering.
-    static const sf::FloatRect kGraphicOkThemeBounds;
-    ///< Internal storage used to coordinate UI state and rendering.
-    static const sf::FloatRect kGraphicCharacterOkBounds;
+	std::vector<Button> btns_;
+	std::vector<std::function<void()>> btnActions_;
+	int                 focusIdx_ = 0;
+	int                 modalFocus_ = 0;
 
-    ///< Internal storage used to coordinate UI state and rendering.
-    UIState        state_                = UIState::Loading;
-    ///< Internal storage used to coordinate UI state and rendering.
-    UIState        stateBeforeModal_     = UIState::MainMenu;
-    ///< Internal storage used to coordinate UI state and rendering.
-    Modal          modal_                = Modal::None;
-    ///< Internal storage used to coordinate UI state and rendering.
-    StateContext   ctx_;
-    ///< Internal storage used to coordinate UI state and rendering.
-    GameSettings   cfg_;
+	std::string nameBuffer_;
 
-    ///< Internal storage used to coordinate UI state and rendering.
-    std::vector<Button> btns_;
-    std::vector<std::function<void()>> btnActions_;
-    ///< Internal storage used to coordinate UI state and rendering.
-    int                 focusIdx_ = 0;
-    ///< Internal storage used to coordinate UI state and rendering.
-    int                 modalFocus_ = 0;
+	enum class LoadingPhase : unsigned char { ShowScreen1, Fading, ShowScreen2Waiting };
+	sf::View     loadingView_;
+	LoadingPhase loadingPhase_ = LoadingPhase::ShowScreen1;
+	float        loadingPhaseElapsed_ = 0.f;
+	float        loadingBlinkElapsed_ = 0.f;
+	float        loadingZoomElapsed_ = 0.f;
+	bool         loadingTransitionActive_ = false;
+	sf::Clock   clock_;
 
-    ///< Internal storage used to coordinate UI state and rendering.
-    std::string nameBuffer_;
-    ///< Internal storage used to coordinate UI state and rendering.
-    /** Identifies the current step of the startup artwork sequence. */
-    enum class LoadingPhase : unsigned char { ShowScreen1, Fading, ShowScreen2Waiting };
-    sf::View     loadingView_;
-    LoadingPhase loadingPhase_ = LoadingPhase::ShowScreen1;
-    float        loadingPhaseElapsed_ = 0.f;
-    float        loadingBlinkElapsed_ = 0.f;
-    float        loadingZoomElapsed_ = 0.f;
-    bool         loadingTransitionActive_ = false;
-    ///< Internal storage used to coordinate UI state and rendering.
-    sf::Clock   clock_;
+	EndlessMap endlessMap_;
+	ClassicMap classicMap_;
+	std::vector<CObstacle*> Obstacles;
+	float obstacleSpawnTimer_ = 0.f;
+	float cameraY_ = -1080.f;
+	CPlayer player_;
+	float elapsedPlaySec_ = 0.f;
+	bool gameplayStarted_ = false;
+	bool classicWon_ = false;
 
-    ///< Internal storage used to coordinate UI state and rendering.
-    EndlessMap endlessMap_;
-    ///< Internal storage used to coordinate UI state and rendering.
-    ClassicMap classicMap_;
-    ///< Internal storage used to coordinate UI state and rendering.
-    std::vector<CObstacle*> Obstacles;
-    ///< Internal storage used to coordinate UI state and rendering.
-    float obstacleSpawnTimer_ = 0.f;
-    ///< Internal storage used to coordinate UI state and rendering.
-    float cameraY_ = -1080.f;
-    ///< Internal storage used to coordinate UI state and rendering.
-    CPlayer player_;
-    ///< Internal storage used to coordinate UI state and rendering.
-    float elapsedPlaySec_ = 0.f;
-    ///< Internal storage used to coordinate UI state and rendering.
-    bool gameplayStarted_ = false;
-    ///< Internal storage used to coordinate UI state and rendering.
-    bool classicWon_ = false;
+	enum class TrafficLight { Green, Yellow, Red };
+	TrafficLight currentLight_ = TrafficLight::Green;
+	float trafficLightTimer_ = 0.f;
+	sf::Texture texTrafficGreen_, texTrafficYellow_, texTrafficRed_;
+	sf::Texture texShieldItem_;
+	sf::Sprite trafficLightSprite_;
 
-    ///< Internal storage used to coordinate UI state and rendering.
-    enum class TrafficLight { Green, Yellow, Red };
-    ///< Internal storage used to coordinate UI state and rendering.
-    TrafficLight currentLight_ = TrafficLight::Green;
-    ///< Internal storage used to coordinate UI state and rendering.
-    float trafficLightTimer_ = 0.f;
-    ///< Internal storage used to coordinate UI state and rendering.
-    sf::Texture texTrafficGreen_, texTrafficYellow_, texTrafficRed_;
-    ///< Internal storage used to coordinate UI state and rendering.
-    sf::Texture texShieldItem_;
-    ///< Internal storage used to coordinate UI state and rendering.
-    sf::Sprite trafficLightSprite_;
+	int  loadTabModeIdx_ = 0;
+	int  selectedSlotIdx_ = -1;
+	bool e_isMouseOverBack = false;
 
-    int  loadTabModeIdx_  = 0;
-    int  selectedSlotIdx_ = -1;
-    bool e_isMouseOverBack = false;
+	SaveStore     saves_;
+	RankingStore  ranks_;
+	ProgressStore prog_;
+	SettingsStore sets_;
 
-    SaveStore     saves_;
-    RankingStore  ranks_;
-    ProgressStore prog_;
-    SettingsStore sets_;
-
-    AudioManager audio_;
+	AudioManager audio_;
 };

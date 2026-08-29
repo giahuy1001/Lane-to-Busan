@@ -3,9 +3,9 @@
 
 class CDeer : public CAnimal {
 private:
-    float leapCycle;
+	float leapCycle;
 
 public:
-    CDeer(float startX, float startY, direction dir);
-    void move(float dt) override;
+	CDeer(float startX, float startY, direction dir);
+	void move(float dt) override;
 };

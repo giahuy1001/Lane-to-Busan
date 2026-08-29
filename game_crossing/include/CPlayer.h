@@ -7,65 +7,71 @@
 class CPlayer : public CGameObject
 {
 public:
-    explicit CPlayer(sf::Vector2f spawnPosition = { 0.f, 0.f }, int skinID = 1,
-        float radius = 42.f);
+	explicit CPlayer(sf::Vector2f spawnPosition = { 0.f, 0.f }, int skinID = 1,
+		float radius = 42.f);
 
-    void setSpawnPosition(sf::Vector2f pos);
-    void resetPosition();
-    void setSkin(int skinID);
-    void revive();
-    void kill();
+	void setSpawnPosition(sf::Vector2f pos);
+	void resetPosition();
+	void setSkin(int skinID);
+	void revive();
+	void kill();
 
-    bool isAlive() const;
-    bool isMoving() const;
+	bool isAlive() const;
+	bool isMoving() const;
 
-    sf::Vector2f getPosition() const;
-    sf::FloatRect getBounds() const;
-    void setPosition(sf::Vector2f pos);
+	sf::Vector2f getPosition() const;
+	sf::FloatRect getBounds() const;
+	void setPosition(sf::Vector2f pos);
 
-    void setMovementBounds(sf::FloatRect bounds);
-    void setCameraOffset(float cameraY);
+	void setMovementBounds(sf::FloatRect bounds);
+	void setCameraOffset(float cameraY);
 
-    void handleInput();
-    void handleInput(sf::Keyboard::Key key);
-    void update(float dt);
+	void handleInput();
+	void handleInput(sf::Keyboard::Key key);
+	void update(float dt);
 
-    void draw(sf::RenderWindow& window, float cameraY) override;
+	void draw(sf::RenderWindow& window, float cameraY) override;
 
-    bool isImpact(CVehicle* vehicle);
-    bool isImpact(CAnimal* animal);
+	bool isImpact(CVehicle* vehicle);
+	bool isImpact(CAnimal* animal);
 
-    void giveShield();
-    bool hasShield() const;
-    void consumeShield();
-    bool isInvincible() const;
-    void startFalling();
-    bool isFalling() const;
-    bool isFallAnimationDone() const;
+	void giveShield();
+	bool hasShield() const;
+	void consumeShield();
+	bool isInvincible() const;
+	void startFalling();
+	bool isFalling() const;
+	bool isFallAnimationDone() const;
+	void startCrushed();
+	bool isCrushed() const;
+	bool isCrushAnimationDone() const;
+
 
 private:
-    void moveByGridStep(float dx, float dy);
+	void moveByGridStep(float dx, float dy);
 
-    sf::Vector2f spawnPosition_;
-    sf::FloatRect movementBounds_;
-    float cameraY_ = 0.f;
-    float radius_ = 42.f;
-    int skinID_ = 1;
-    bool alive_ = true;
-    bool moving_ = false;
+	sf::Vector2f spawnPosition_;
+	sf::FloatRect movementBounds_;
+	float cameraY_ = 0.f;
+	float radius_ = 42.f;
+	int skinID_ = 1;
+	bool alive_ = true;
+	bool moving_ = false;
 
-    bool hasShield_ = false;
-    float invincibleTimer_ = 0.f;
+	bool hasShield_ = false;
+	float invincibleTimer_ = 0.f;
 
-    // --- ANIMATION STATE ---
-    int facingDir_ = 0;
-    int animFrame_ = 1;
-    float animTimer_ = 0.f;
+	int facingDir_ = 0;
+	int animFrame_ = 1;
+	float animTimer_ = 0.f;
 
-    float targetX_ = 0.f;
-    float targetY_ = 0.f;
-    float moveSpeed_ = 500.f; 
+	float targetX_ = 0.f;
+	float targetY_ = 0.f;
+	float moveSpeed_ = 500.f;
 
-    bool isFalling_ = false;
-    float fallScale_ = 1.0f;
+	bool isFalling_ = false;
+	float fallScale_ = 1.0f;
+
+	bool isCrushed_ = false;
+	float deadTimer_ = 0.f;
 };

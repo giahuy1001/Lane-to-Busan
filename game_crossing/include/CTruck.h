@@ -3,6 +3,6 @@
 
 class CTruck : public CVehicle {
 public:
-    CTruck(float startX, float startY, direction dir);
-    void move(float dt) override;
+	CTruck(float startX, float startY, direction dir);
+	void move(float dt) override;
 };

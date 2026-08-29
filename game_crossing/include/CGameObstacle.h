@@ -9,41 +9,41 @@ enum direction
 
 class CObstacle : public CGameObject {
 protected:
-    float speed;
-    float speedMultiplier = 1.0f;
-    direction dir;
+	float speed;
+	float speedMultiplier = 1.0f;
+	direction dir;
 
-    int currentFrame = 0;
-    float animTimer = 0.0f;
-    float frameDuration = 0.1f; 
-    int totalFrames = 1;
-    int frameCols = 1;
-    int frameWidth = 0;
-    int frameHeight = 0;
+	int currentFrame = 0;
+	float animTimer = 0.0f;
+	float frameDuration = 0.1f;
+	int totalFrames = 1;
+	int frameCols = 1;
+	int frameWidth = 0;
+	int frameHeight = 0;
 
-    void updateAnimation(float dt);
+	void updateAnimation(float dt);
 public:
-    CObstacle(float startX, float startY, float w, float h, float spd, direction dir)
-        : CGameObject(startX, startY, w, h), speed{ spd }, dir{ dir } {
-    }
-
-    virtual void move(float dt) = 0;
-
-    direction getDirection() {
-        return dir;
+	CObstacle(float startX, float startY, float w, float h, float spd, direction dir)
+		: CGameObject(startX, startY, w, h), speed{ spd }, dir{ dir } {
 	}
 
-    float getX() {
-        return x;
+	virtual void move(float dt) = 0;
+
+	direction getDirection() {
+		return dir;
 	}
 
-    float getY() {
-        return y;
-    }
+	float getX() {
+		return x;
+	}
 
-    void setSpeedMultiplier(float mult) {
-        speedMultiplier = mult;
-    }
+	float getY() {
+		return y;
+	}
 
-    bool isOffScreen() const;
+	void setSpeedMultiplier(float mult) {
+		speedMultiplier = mult;
+	}
+
+	bool isOffScreen() const;
 };

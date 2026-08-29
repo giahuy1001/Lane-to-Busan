@@ -3,10 +3,10 @@
 
 class CCat : public CAnimal {
 private:
-    float burstTimer;
-    bool isBursting;
+	float burstTimer;
+	bool isBursting;
 
 public:
-    CCat(float startX, float startY, direction dir);
-    void move(float dt) override;
+	CCat(float startX, float startY, direction dir);
+	void move(float dt) override;
 };

@@ -1,9 +1,11 @@
-#include "CharacterRenderer.h"
+﻿#include "CharacterRenderer.h"
 #include <iostream>
 
 namespace {
     sf::Texture textures[CharacterRenderer::kCharacterCount];
+    sf::Texture deadTextures[CharacterRenderer::kCharacterCount];
     bool isLoaded = false;
+
 }
 
 void CharacterRenderer::loadAssets() {
@@ -14,6 +16,8 @@ void CharacterRenderer::loadAssets() {
         if (!textures[i].loadFromFile(path)) {
             std::cerr << "[CharacterRenderer] Warning: Could not load " << path << "\n";
         }
+        std::string deadPath = "assets/characters/character" + std::to_string(i + 1) + "_die.png";
+        deadTextures[i].loadFromFile(deadPath);
     }
     isLoaded = true;
 }
@@ -52,6 +56,24 @@ void CharacterRenderer::draw(sf::RenderTarget& target, int id, sf::Vector2f cent
     sprite.setOrigin({ frameWidth / 2.0f, frameHeight / 2.0f });
 
     float scale = (radius * 2.2f) / frameHeight;
+    sprite.setScale({ scale, scale });
+
+    sprite.setPosition(center);
+    target.draw(sprite);
+}
+
+void CharacterRenderer::drawDead(sf::RenderTarget& target, int id, sf::Vector2f center, float radius) {
+    loadAssets();
+    id = normalizeID(id);
+    sf::Texture& tex = deadTextures[id - 1];
+
+    if (tex.getSize().x == 0) return;
+
+    sf::Sprite sprite(tex);
+    sprite.setOrigin({ tex.getSize().x / 2.0f, tex.getSize().y / 2.0f });
+
+    // Căn tỷ lệ dựa trên bán kính của nhân vật
+    float scale = (radius * 2.2f) / tex.getSize().y;
     sprite.setScale({ scale, scale });
 
     sprite.setPosition(center);

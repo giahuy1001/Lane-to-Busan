@@ -2,23 +2,23 @@
 #include "../include/CVehicle.h"
 
 CVehicle::CVehicle(float startX, float startY, float w, float h, float speed, direction dir)
-    : CObstacle(startX, startY, w, h, speed, dir), isStopping(false) {
+	: CObstacle(startX, startY, w, h, speed, dir), isStopping(false) {
 }
 
 bool CVehicle::getStoppingStatus()
 {
-    if (isStopping == true)
-        return true;
+	if (isStopping == true)
+		return true;
 
-    return false;
+	return false;
 }
 
 void CVehicle::stop()
 {
-    isStopping = true;
+	isStopping = true;
 }
 
 void CVehicle::continueMoving()
 {
-    isStopping = false;
+	isStopping = false;
 }
