@@ -194,10 +194,6 @@ UIManager::UIManager(sf::RenderWindow& window)
 	debugText_.setOutlineColor(sf::Color::Black);
 	debugText_.setOutlineThickness(2.f);
 
-	const bool lg = logoTex_.loadFromFile("../Graphic/1x/DataList.png");
-	(void)iconsTex_.loadFromFile("../Graphic/1x/DataList.png");
-	(void)lg;
-
 	bool tGreen = texTrafficGreen_.loadFromFile("assets/props/traffic_green.png");
 	bool tYellow = texTrafficYellow_.loadFromFile("assets/props/traffic_yellow.png");
 	bool tRed = texTrafficRed_.loadFromFile("assets/props/traffic_red.png");
