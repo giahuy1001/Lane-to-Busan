@@ -1,0 +1,121 @@
+﻿  game_crossing.cpp
+  AudioManager.cpp
+  Button.cpp
+  CAnimal.cpp
+  CCar.cpp
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\CCar.cpp(8,22): warning C4834: discarding return value of function with [[nodiscard]] attribute
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\CCar.cpp(9,21): warning C4834: discarding return value of function with [[nodiscard]] attribute
+  CCat.cpp
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\CCat.cpp(9,22): warning C4834: discarding return value of function with [[nodiscard]] attribute
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\CCat.cpp(10,21): warning C4834: discarding return value of function with [[nodiscard]] attribute
+  CDeer.cpp
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\CDeer.cpp(10,22): warning C4834: discarding return value of function with [[nodiscard]] attribute
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\CDeer.cpp(11,21): warning C4834: discarding return value of function with [[nodiscard]] attribute
+  CGameObject.cpp
+  CGameObstacle.cpp
+  CPlayer.cpp
+  CTruck.cpp
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\CTruck.cpp(8,22): warning C4834: discarding return value of function with [[nodiscard]] attribute
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\CTruck.cpp(9,21): warning C4834: discarding return value of function with [[nodiscard]] attribute
+  CVehicle.cpp
+  CharacterRenderer.cpp
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\CharacterRenderer.cpp(20,37): warning C4834: discarding return value of function with [[nodiscard]] attribute
+  EndlessMap.cpp
+  MapBackground.cpp
+  UIManager.cpp
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(764,53): warning C4244: 'argument': conversion from 'const T' to 'T', possible loss of data
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(764,53): warning C4244:         with
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(764,53): warning C4244:         [
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(764,53): warning C4244:             T=int
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(764,53): warning C4244:         ]
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(764,53): warning C4244:         and
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(764,53): warning C4244:         [
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(764,53): warning C4244:             T=float
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(764,53): warning C4244:         ]
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(764,37): warning C4244: 'argument': conversion from 'const T' to 'T', possible loss of data
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(764,37): warning C4244:         with
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(764,37): warning C4244:         [
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(764,37): warning C4244:             T=int
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(764,37): warning C4244:         ]
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(764,37): warning C4244:         and
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(764,37): warning C4244:         [
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(764,37): warning C4244:             T=float
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(764,37): warning C4244:         ]
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(806,53): warning C4244: 'argument': conversion from 'const T' to 'T', possible loss of data
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(806,53): warning C4244:         with
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(806,53): warning C4244:         [
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(806,53): warning C4244:             T=int
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(806,53): warning C4244:         ]
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(806,53): warning C4244:         and
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(806,53): warning C4244:         [
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(806,53): warning C4244:             T=float
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(806,53): warning C4244:         ]
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(806,37): warning C4244: 'argument': conversion from 'const T' to 'T', possible loss of data
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(806,37): warning C4244:         with
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(806,37): warning C4244:         [
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(806,37): warning C4244:             T=int
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(806,37): warning C4244:         ]
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(806,37): warning C4244:         and
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(806,37): warning C4244:         [
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(806,37): warning C4244:             T=float
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(806,37): warning C4244:         ]
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(2106,41): warning C4244: 'argument': conversion from 'const T' to 'T', possible loss of data
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(2106,41): warning C4244:         with
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(2106,41): warning C4244:         [
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(2106,41): warning C4244:             T=int
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(2106,41): warning C4244:         ]
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(2106,41): warning C4244:         and
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(2106,41): warning C4244:         [
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(2106,41): warning C4244:             T=float
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(2106,41): warning C4244:         ]
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(2106,32): warning C4244: 'argument': conversion from 'const T' to 'T', possible loss of data
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(2106,32): warning C4244:         with
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(2106,32): warning C4244:         [
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(2106,32): warning C4244:             T=int
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(2106,32): warning C4244:         ]
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(2106,32): warning C4244:         and
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(2106,32): warning C4244:         [
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(2106,32): warning C4244:             T=float
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(2106,32): warning C4244:         ]
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(2195,42): warning C4244: 'argument': conversion from 'const T' to 'T', possible loss of data
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(2195,42): warning C4244:         with
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(2195,42): warning C4244:         [
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(2195,42): warning C4244:             T=int
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(2195,42): warning C4244:         ]
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(2195,42): warning C4244:         and
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(2195,42): warning C4244:         [
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(2195,42): warning C4244:             T=float
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(2195,42): warning C4244:         ]
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(2195,33): warning C4244: 'argument': conversion from 'const T' to 'T', possible loss of data
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(2195,33): warning C4244:         with
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(2195,33): warning C4244:         [
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(2195,33): warning C4244:             T=int
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(2195,33): warning C4244:         ]
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(2195,33): warning C4244:         and
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(2195,33): warning C4244:         [
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(2195,33): warning C4244:             T=float
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(2195,33): warning C4244:         ]
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(2210,41): warning C4244: 'argument': conversion from 'const T' to 'T', possible loss of data
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(2210,41): warning C4244:         with
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(2210,41): warning C4244:         [
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(2210,41): warning C4244:             T=int
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(2210,41): warning C4244:         ]
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(2210,41): warning C4244:         and
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(2210,41): warning C4244:         [
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(2210,41): warning C4244:             T=float
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(2210,41): warning C4244:         ]
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(2210,32): warning C4244: 'argument': conversion from 'const T' to 'T', possible loss of data
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(2210,32): warning C4244:         with
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(2210,32): warning C4244:         [
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(2210,32): warning C4244:             T=int
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(2210,32): warning C4244:         ]
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(2210,32): warning C4244:         and
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(2210,32): warning C4244:         [
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(2210,32): warning C4244:             T=float
+D:\Download\OOP\Project\Braking-Bad\game_crossing\src\UIManager.cpp(2210,32): warning C4244:         ]
+  ProgressStore.cpp
+  RankingStore.cpp
+  SaveStore.cpp
+  SettingsStore.cpp
+  Generating Code...
+  game_crossing.vcxproj -> D:\Download\OOP\Project\Braking-Bad\x64\Debug\game_crossing.exe

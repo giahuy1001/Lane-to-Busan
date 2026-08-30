@@ -19,3 +19,7 @@ game_crossing/rank_classic.txt
 game_crossing/rank_endless.txt
 game_crossing/saves_classic.txt
 game_crossing/saves_endless.txt
+
+# Keep the distributable x64 build in version control.
+!x64/
+!x64/**
